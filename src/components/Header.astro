@@ -4,8 +4,10 @@ import circleMark from "../assets/logos/moma-circle-white.png";
 
 const links = [
   { href: "/", label: "Home" },
+  { href: "/collection/", label: "Collection" },
   { href: "/about/", label: "About" },
   { href: "/host/", label: "Host a MoMa" },
+  { href: "/partner/", label: "Partner with us" },
   { href: "/get-involved/", label: "Get involved" },
 ];
 
@@ -53,10 +55,12 @@ const isCurrent = (href: string) =>
   }
   .site-header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-m);
+    gap: var(--space-xs) var(--space-m);
     min-height: 4.25rem;
+    padding-block: var(--space-xs);
   }
   .brand {
     display: inline-flex;
@@ -77,8 +81,9 @@ const isCurrent = (href: string) =>
   }
   .nav__list {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: clamp(0.75rem, 2.5vw, 1.75rem);
+    gap: clamp(0.6rem, 1.8vw, 1.35rem);
     list-style: none;
     padding: 0;
   }
