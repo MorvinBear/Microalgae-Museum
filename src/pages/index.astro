@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import InquiryForm from "../components/InquiryForm.astro";
 import { exhibits } from "../data/exhibits";
 import { team } from "../data/team";
+import { IMPACT, FEATURED_PARTNERS, PAPER_URL, PAPER_CITATION } from "../data/site";
 
 import phacus from "../assets/hero/phacus.jpg";
 import momaLogo from "../assets/logos/moma-logo-white-full.png";
@@ -65,6 +67,9 @@ const people = team
       <div class="hero__logo">
         <Image src={momaLogo} alt="MoMa — Museum of Microalgae" loading="eager" />
       </div>
+      <p class="hero__curio">
+        How does something you've never seen make half the air you breathe?
+      </p>
     </div>
     <div class="hero__art">
       <Image
@@ -138,19 +143,74 @@ const people = team
         {
           gallery.map((ex) => (
             <li class="tile">
-              <div class="tile__media">
-                <Image
-                  src={ex.img!}
-                  alt={ex.title}
-                  widths={[320, 640]}
-                  sizes="(max-width: 40rem) 45vw, (max-width: 64rem) 30vw, 22rem"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption class="tile__cap">{ex.title}</figcaption>
+              {ex.slug ? (
+                <a class="tile__link" href={`/collection/${ex.slug}/`}>
+                  <div class="tile__media">
+                    <Image
+                      src={ex.img!}
+                      alt={ex.title}
+                      widths={[320, 640]}
+                      sizes="(max-width: 40rem) 45vw, (max-width: 64rem) 30vw, 22rem"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="tile__cap">{ex.title} →</figcaption>
+                </a>
+              ) : (
+                <>
+                  <div class="tile__media">
+                    <Image
+                      src={ex.img!}
+                      alt={ex.title}
+                      widths={[320, 640]}
+                      sizes="(max-width: 40rem) 45vw, (max-width: 64rem) 30vw, 22rem"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption class="tile__cap">{ex.title}</figcaption>
+                </>
+              )}
             </li>
           ))
         }
+      </ul>
+      <p class="gallery__more">
+        <a class="textlink" href="/collection/">Explore the full Collection →</a>
+      </p>
+    </div>
+  </section>
+
+  {/* ======================= Impact strip ========================= */}
+  <section class="section impact" aria-labelledby="impact-title">
+    <div class="container">
+      <h2 id="impact-title" class="sr-only">Our impact so far</h2>
+      <ul class="impact__grid">
+        {
+          IMPACT.map((stat) => (
+            <li class="impact__stat">
+              <span class="impact__value">{stat.value}</span>
+              <span class="impact__label">{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="impact__note">
+        Our debut filled the Kibble Palace at Glasgow Botanic Gardens on 29 November
+        2024 — every figure here is documented in
+        <a href={PAPER_URL} target="_blank" rel="noopener">{PAPER_CITATION}</a>.
+      </p>
+    </div>
+  </section>
+
+  {/* ===================== Partner institutions =================== */}
+  <section class="section partners" aria-labelledby="partners-title">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow">In good company</p>
+        <h2 id="partners-title">Built with universities, institutes, and industry</h2>
+      </header>
+      <ul class="partners__list">
+        {FEATURED_PARTNERS.map((name) => <li class="partners__item">{name}</li>)}
       </ul>
     </div>
   </section>
@@ -181,6 +241,61 @@ const people = team
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  {/* ===================== Pathways (CTAs) ======================== */}
+  <section class="section pathways" aria-labelledby="pathways-title">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow">Bring microalgae to your people</p>
+        <h2 id="pathways-title">Two ways to make the next MoMa happen</h2>
+      </header>
+      <ul class="pathways__grid">
+        <li class="pathway">
+          <h3>Bring MoMa to your venue</h3>
+          <p>
+            A gallery, festival, university, school, or lab. We bring the microscopes,
+            the cultures, and a network of 35+ contributors; you bring the room and the
+            audience. 300+ people came to the first one in a single day.
+          </p>
+          <a class="btn btn--primary" href="/host/">Host a MoMa</a>
+        </li>
+        <li class="pathway">
+          <h3>Sponsor a MoMa</h3>
+          <p>
+            Put your brand in front of an engaged public — families, students,
+            scientists, press — alongside partners like Cambridge and Edinburgh.
+            Algenuity sponsored the first MoMa and let visitors taste their algae.
+          </p>
+          <a class="btn btn--primary" href="/partner/">Partner with us</a>
+        </li>
+      </ul>
+      <p class="pathways__secondary">
+        A researcher or maker? <a class="textlink" href="/get-involved/#research"
+          >Put your work in the museum →</a
+        >
+      </p>
+    </div>
+  </section>
+
+  {/* ===================== Email capture ========================== */}
+  <section class="section signup" aria-labelledby="signup-title">
+    <div class="container signup__inner">
+      <div class="signup__copy">
+        <h2 id="signup-title">Be first to know when the next MoMa opens</h2>
+        <p>
+          No spam, no schedule — just a note when and where the microscopes come out
+          again. We're building the next one now.
+        </p>
+      </div>
+      <div class="signup__form">
+        <InquiryForm
+          subject="MoMa mailing list"
+          submitLabel="Keep me posted"
+          fields={[{ name: "email", label: "Email", type: "email", required: true }]}
+        />
+      </div>
     </div>
   </section>
 
@@ -258,6 +373,14 @@ const people = team
   .hero__logo :global(img) {
     width: min(300px, 66%);
     height: auto;
+  }
+  .hero__curio {
+    margin-top: var(--space-l);
+    max-width: 26rem;
+    color: var(--paper-dim);
+    font-size: var(--step-1);
+    line-height: 1.35;
+    text-wrap: balance;
   }
   .hero__art {
     overflow: visible;
@@ -408,6 +531,125 @@ const people = team
     color: var(--paper-dim);
     font-size: var(--step--1);
     letter-spacing: 0.01em;
+  }
+  .tile__link {
+    display: block;
+    color: inherit;
+  }
+  .tile__link:hover {
+    text-decoration: none;
+  }
+  .tile__link:hover .tile__cap,
+  .tile__link:focus-visible .tile__cap {
+    color: var(--algae);
+  }
+  .gallery__more {
+    margin-top: var(--space-xl);
+    text-align: center;
+  }
+
+  /* ======================= Impact strip ========================= */
+  .impact__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-l);
+    text-align: center;
+  }
+  .impact__stat {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .impact__value {
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--algae);
+  }
+  .impact__label {
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .impact__note {
+    margin-top: var(--space-xl);
+    text-align: center;
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  /* ===================== Partner institutions =================== */
+  .partners__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    align-items: baseline;
+  }
+  .partners__item {
+    color: var(--paper);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .partners__item + .partners__item::before {
+    content: "·";
+    color: var(--paper-dim);
+    margin-inline-end: var(--space-l);
+  }
+
+  /* ===================== Pathways (CTAs) ======================== */
+  .pathways__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-l);
+  }
+  .pathway {
+    padding: var(--space-xl);
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+  .pathway p {
+    color: var(--paper-dim);
+    flex: 1;
+  }
+  .pathway .btn {
+    margin-top: var(--space-s);
+    align-self: start;
+  }
+  .pathways__secondary {
+    margin-top: var(--space-l);
+    text-align: center;
+    color: var(--paper-dim);
+  }
+
+  /* ===================== Email capture ========================== */
+  .signup__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .signup__copy p {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+    max-width: 32rem;
+  }
+  @media (max-width: 52rem) {
+    .signup__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-l);
+    }
   }
 
   /* ========================== The team ========================== */
