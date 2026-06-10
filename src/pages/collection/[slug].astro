@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { collection, COLLECTION_CREDIT } from "../../data/collection";
+
+export function getStaticPaths() {
+  return collection.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/**/*.{jpg,jpeg,png,JPEG}",
+  { eager: true },
+);
+const img = images[`../../assets/${entry.image}`]?.default;
+
+const related = (entry.related ?? [])
+  .map((slug) => collection.find((e) => e.slug === slug))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+---
+
+<BaseLayout
+  title={entry.name}
+  description={entry.wonderFact}
+>
+  <article class="entry">
+    <div class="entry__media">
+      {
+        img && (
+          <Image
+            src={img}
+            alt={entry.alt}
+            widths={[768, 1280, 1800]}
+            sizes="(max-width: 64rem) 100vw, 60rem"
+            loading="eager"
+          />
+        )
+      }
+    </div>
+
+    <div class="container entry__body">
+      <p class="eyebrow">
+        <a href="/collection/">The Collection</a>
+      </p>
+      <h1>{entry.name}</h1>
+
+      <p class="entry__wonder">{entry.wonderFact}</p>
+
+      <div class="prose entry__science">
+        <p>{entry.science}</p>
+      </div>
+
+      {
+        related.length > 0 && (
+          <nav class="entry__related" aria-label="Related entries">
+            <h2>See also</h2>
+            <ul>
+              {related.map((r) => (
+                <li>
+                  <a href={`/collection/${r.slug}/`}>{r.name} →</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      <p class="entry__rights">{COLLECTION_CREDIT}</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .entry__media {
+    background: #000;
+    display: flex;
+    justify-content: center;
+  }
+  .entry__media :global(img) {
+    width: 100%;
+    max-width: 72rem;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+  .entry__body {
+    padding-block: var(--section-space);
+    max-width: 52rem;
+  }
+  .entry__body .eyebrow {
+    margin-bottom: var(--space-m);
+  }
+  .entry__body h1 {
+    font-size: var(--step-4);
+  }
+  .entry__wonder {
+    margin-top: var(--space-l);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    max-width: var(--measure);
+  }
+  .entry__science {
+    margin-top: var(--space-xl);
+    color: var(--paper-dim);
+  }
+  .entry__related {
+    margin-top: var(--space-2xl);
+  }
+  .entry__related h2 {
+    font-size: var(--step-1);
+  }
+  .entry__related ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-s);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+  }
+  .entry__rights {
+    margin-top: var(--space-2xl);
+    font-size: var(--step--1);
+    color: var(--paper-dim);
+  }
+</style>
