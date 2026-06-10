@@ -1,0 +1,23 @@
+name = "moma-forms"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# Plain-text vars. TO_ADDRESS must be a *verified destination* in Email Routing.
+# FROM_ADDRESS must be on a domain you control in this Cloudflare account.
+[vars]
+TO_ADDRESS = "hello@microalgaemuseum.com"
+FROM_ADDRESS = "noreply@microalgaemuseum.com"
+ALLOW_ORIGIN = "https://microalgaemuseum.com"
+
+# KV: stores every submission. Create with:
+#   npx wrangler kv namespace create SUBMISSIONS
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "SUBMISSIONS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Email Routing send binding. destination_address must be verified in
+# Email Routing (Cloudflare dashboard → Email → Email Routing → Destination addresses).
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "hello@microalgaemuseum.com"

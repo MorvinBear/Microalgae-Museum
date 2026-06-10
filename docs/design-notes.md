@@ -59,6 +59,35 @@ A flat-black tunnel reads as monotone, not gallery-like. So:
   that's the *only* place a subtle block is allowed (e.g. the "What you'll find" cards).
 - Keep prose to `--measure` (~65ch) max width.
 
+## Behaviour & conversion principles (site v2)
+
+The site is built to guide behaviour toward two co-equal goals — venues that **host** an event
+and industry partners that **sponsor** one — plus researchers who **feature** their work. These
+principles, drawn from public-engagement and conversion research, keep new pages on-strategy.
+Apply them honestly: no dark patterns, and every claim must trace to the real evidence inventory.
+
+1. **Trust before ask.** Sequence credibility (tagline → social proof → faces) *before* any CTA;
+   never gate content. On the home page the order is hero → story → gallery → impact numbers →
+   partner names → team faces → CTAs. An ask should never precede the trust it depends on.
+2. **Awe as a behaviour lever, not decoration.** Lead with *scale* — the invisible world at
+   planetary scale ("half the air you breathe"). The phacus-at-scale hero and the on-black organism
+   portraits do this work; keep awe positive.
+3. **Curiosity = information gap.** Pose a question, then visibly resolve it. The hero curiosity
+   line sets up the About teaser; the Collection's "wonder fact" sets up the science below it.
+4. **Social-proof hierarchy.** Recognisable names > photos > raw numbers. Lead partner lists with
+   the highest-profile institutions (`FEATURED_PARTNERS` in `src/data/site.ts`), and link OUT to
+   third-party validation — the published *Applied Phycology* paper (`PAPER_URL`) is the strongest.
+5. **Form psychology.** Clear labels beat fewer fields. Short forms for low-motivation capture
+   (one email field on the home page); longer qualifying forms are fine for high-motivation host
+   and sponsor inquiries. Never lay fields out horizontally. Offer a named direct email as the
+   zero-friction alternative.
+6. **Execution is credibility.** Typos, broken links, and stale copy measurably damage trust —
+   so the build is verified, every link resolves, and every image has real alt text.
+
+Shared, single-source-of-truth data lives in `src/data/site.ts` (`IMPACT`, `FEATURED_PARTNERS`,
+`PAPER_URL`) so numbers and partner names never drift between pages. All headline numbers trace to
+the published paper.
+
 ## Sources
 - [Best museum & gallery websites 2026 — Numiko](https://numiko.com/insights/best-museum-and-gallery-websites-2026)
 - [Museum website design — HubSpot](https://blog.hubspot.com/website/museum-websites)
