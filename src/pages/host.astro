@@ -2,50 +2,221 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InquiryForm from "../components/InquiryForm.astro";
+import { HELLO_EMAIL, PAPER_URL, PAPER_CITATION } from "../data/site";
 
 import workshop from "../assets/exhibits/01-diatom-origami-workshop.jpeg";
+import microscopes from "../assets/exhibits/07-look-through-microscopes.jpg";
+
+const steps = [
+  {
+    title: "Tell us what you're imagining",
+    body: "Send the form below — a venue, a date window, a rough idea. No commitment yet.",
+  },
+  {
+    title: "We have a call",
+    body: "A short conversation to understand your space, audience, and what you're hoping for.",
+  },
+  {
+    title: "We check the fit",
+    body: "Together we work out whether a MoMa suits your room, footfall, and timing.",
+  },
+  {
+    title: "We co-plan the event",
+    body: "Exhibits, workshops, logistics, and local promotion — shaped to your venue.",
+  },
+  {
+    title: "MoMa arrives",
+    body: "We bring the microscopes, the living cultures, and the people who love them.",
+  },
+  {
+    title: "We open the doors",
+    body: "Your visitors meet the invisible world — and you get the photos, numbers, and goodwill.",
+  },
+];
+
+const weBring = [
+  "Microscopes and microscopy stations",
+  "Living microalgae cultures",
+  "30+ interactive exhibits and workshops",
+  "A network of 35+ scientists, artists, and makers",
+  "Exhibit signage and activity materials",
+  "Hands-on guidance running the day",
+];
+const youBring = [
+  "A room (or a few) and an audience to fill it",
+  "A date that works for your venue",
+  "Tables, power, and basic facilities",
+  "Local promotion to your community",
+  "A local point of contact on the day",
+];
 ---
 
 <BaseLayout
   title="Host a MoMa"
-  description="The Museum of Microalgae pops up wherever there's curiosity and a room to fill. Bring one to your venue, festival, school, or town."
+  description="Bring the Museum of Microalgae to your venue, festival, university, school, or town. We bring the microscopes and the science; you bring the room and the audience."
 >
-  <section class="page section">
-    <div class="container page__grid">
-      <div class="page__copy">
+  {/* ============================ Lead ============================ */}
+  <section class="section host-lead">
+    <div class="container host-lead__grid">
+      <div class="host-lead__copy">
         <h1>Host a MoMa</h1>
         <div class="prose">
           <p>
-            The Museum of Microalgae isn't a building. It pops up wherever there
-            are curious people and a room to fill — the first one happened in
-            Oban, Scotland, with microscopes on loan and a lot of enthusiasm.
+            The Museum of Microalgae isn't a building — it pops up wherever there are
+            curious people and a room to fill. <strong
+              >300+ visitors came to the first one in a single day</strong
+            >, filling the Kibble Palace at Glasgow Botanic Gardens on a rainy Friday in
+            November.
           </p>
           <p>
-            The next one could be near you. If you have a venue, a festival, a
-            school, a lab, or just an idea and a damp corner of the world that
-            could use more microalgae in it, tell us what you're imagining and
-            we'll figure it out together.
+            The next one could be yours. We bring the microscopes, the living cultures,
+            and a network of 35+ contributors; you bring the room and the audience. The
+            debut is documented in
+            <a href={PAPER_URL} target="_blank" rel="noopener">{PAPER_CITATION}</a>.
           </p>
         </div>
-        <figure class="page__figure">
-          <Image
-            src={workshop}
-            alt="A table of colourful diatom origami at a MoMa workshop."
-            widths={[480, 800]}
-            sizes="(max-width: 60rem) 90vw, 26rem"
-          />
-        </figure>
+        <p><a class="btn btn--primary" href="#inquire">Start the conversation</a></p>
       </div>
+      <figure class="host-lead__figure">
+        <Image
+          src={microscopes}
+          alt="Visitors gathered around microscopes at the first Museum of Microalgae."
+          widths={[480, 800]}
+          sizes="(max-width: 60rem) 90vw, 28rem"
+        />
+      </figure>
+    </div>
+  </section>
 
-      <div class="page__form">
+  {/* ========================= Who hosts ========================= */}
+  <section class="section host-who">
+    <div class="container">
+      <header class="section__head">
+        <h2>Who hosts a MoMa?</h2>
+        <p class="host-who__lede">
+          Anywhere with curious people and a little space: galleries and museums,
+          science festivals, universities and research institutes, schools, libraries,
+          botanic gardens, and labs. If you have a damp corner of the world that could
+          use more microalgae in it, it counts.
+        </p>
+      </header>
+      <figure class="host-who__figure">
+        <Image
+          src={workshop}
+          alt="A table of colourful diatom origami at a MoMa workshop."
+          widths={[600, 1000]}
+          sizes="(max-width: 60rem) 90vw, 48rem"
+        />
+        <figcaption>
+          The first MoMa, Glasgow Botanic Gardens — 300+ visitors, 30+ exhibits, one day.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ======================= How it works ======================== */}
+  <section class="section host-how">
+    <div class="container">
+      <header class="section__head">
+        <h2>How hosting works</h2>
+        <p>From first message to opening day — here's the whole path.</p>
+      </header>
+      <ol class="host-steps">
+        {
+          steps.map((s, i) => (
+            <li class="host-step">
+              <span class="host-step__num">{i + 1}</span>
+              <div>
+                <h3 class="host-step__title">{s.title}</h3>
+                <p class="host-step__body">{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {/* ================= What we bring / you bring ================= */}
+  <section class="section host-spec">
+    <div class="container host-spec__grid">
+      <div class="host-spec__col">
+        <h2>What MoMa brings</h2>
+        <ul class="host-spec__list">
+          {weBring.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="host-spec__col">
+        <h2>What you provide</h2>
+        <ul class="host-spec__list">
+          {youBring.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* =============== Value for academic / industry =============== */}
+  <section class="section host-value">
+    <div class="container">
+      <header class="section__head">
+        <h2>For universities, institutes, and companies</h2>
+      </header>
+      <ul class="host-value__grid">
+        <li class="host-value__item">
+          <h3>Public-engagement that counts</h3>
+          <p>
+            A ready-made, high-impact outreach event — the kind funders and assessors
+            want to see, run by people who do it well.
+          </p>
+        </li>
+        <li class="host-value__item">
+          <h3>Real feedback from real people</h3>
+          <p>
+            Researchers and companies get to test ideas, products, and explanations on
+            an engaged public — and watch what lands.
+          </p>
+        </li>
+        <li class="host-value__item">
+          <h3>Cross-discipline collaboration</h3>
+          <p>
+            MoMa connects phycologists, artists, designers, and industry. Hosting plugs
+            you into that network.
+          </p>
+        </li>
+        <li class="host-value__item">
+          <h3>Inspiring the next generation</h3>
+          <p>
+            Students and young visitors meet living science up close — the spark that
+            sends people into the field.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  {/* =========================== Inquire ========================= */}
+  <section id="inquire" class="section host-inquire">
+    <div class="container host-inquire__grid">
+      <div class="host-inquire__copy">
+        <h2>Start the conversation</h2>
+        <p>
+          Tell us what you're imagining and we'll figure it out together. There's no
+          commitment in saying hello.
+        </p>
+        <p class="host-inquire__direct">
+          Prefer email? Write to Eric directly at
+          <a href={`mailto:${HELLO_EMAIL}`}>{HELLO_EMAIL}</a>.
+        </p>
+      </div>
+      <div class="host-inquire__form">
         <InquiryForm
           subject="Hosting a MoMa"
           submitLabel="Start the conversation"
           fields={[
             { name: "name", label: "Your name", required: true },
-            { name: "email", label: "Email", type: "email", required: true },
+            { name: "email", label: "Email address", type: "email", required: true },
             { name: "org", label: "Organisation or venue" },
-            { name: "where", label: "Where in the world?", required: true },
+            { name: "where", label: "Where in the world are you?", required: true },
             {
               name: "idea",
               label: "What are you imagining?",
@@ -54,9 +225,162 @@ import workshop from "../assets/exhibits/01-diatom-origami-workshop.jpeg";
               placeholder:
                 "A weekend pop-up? A festival stand? A school visit? Tell us anything.",
             },
+            { name: "heard", label: "How did you hear about MoMa?" },
           ]}
         />
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .host-lead__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+  .host-lead__copy h1 {
+    font-size: var(--step-4);
+  }
+  .host-lead__copy .prose {
+    margin-top: var(--space-l);
+    color: var(--paper-dim);
+  }
+  .host-lead__copy .prose p:first-child {
+    color: var(--paper);
+  }
+  .host-lead__copy .btn {
+    margin-top: var(--space-l);
+  }
+  .host-lead__figure {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (max-width: 60rem) {
+    .host-lead__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+    .host-lead__figure {
+      display: none;
+    }
+  }
+
+  .host-who__lede {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+  }
+  .host-who__figure {
+    margin-top: var(--space-xl);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .host-who__figure figcaption {
+    margin-top: var(--space-s);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+
+  /* How it works */
+  .host-steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-xl);
+    counter-reset: step;
+  }
+  .host-step {
+    display: flex;
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .host-step__num {
+    flex: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--algae);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .host-step__title {
+    font-size: var(--step-0);
+    color: var(--paper);
+  }
+  .host-step__body {
+    margin-top: var(--space-2xs);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+
+  /* Spec block */
+  .host-spec__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+  .host-spec__list {
+    margin-top: var(--space-m);
+    padding-left: 1.1em;
+    color: var(--paper-dim);
+  }
+  .host-spec__list li + li {
+    margin-top: var(--space-xs);
+  }
+  @media (max-width: 48rem) {
+    .host-spec__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  /* Value props */
+  .host-value__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+  .host-value__item {
+    padding: var(--space-l);
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .host-value__item h3 {
+    font-size: var(--step-0);
+    color: var(--paper);
+  }
+  .host-value__item p {
+    margin-top: var(--space-xs);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+
+  /* Inquire */
+  .host-inquire__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+  .host-inquire__copy p {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+    max-width: 30rem;
+  }
+  .host-inquire__direct {
+    font-size: var(--step--1);
+  }
+  @media (max-width: 60rem) {
+    .host-inquire__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

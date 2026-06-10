@@ -51,9 +51,86 @@ import contactPhoto from "../assets/contact/contact-photo.jpg";
               placeholder:
                 "Volunteer, collaborate, lend a microscope, point out a taxonomical thing we're getting wrong…",
             },
+            { name: "heard", label: "How did you hear about MoMa?" },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  {/* =============== Feature your research (#research) ============ */}
+  <section id="research" class="section research">
+    <div class="container research__grid">
+      <div class="research__copy">
+        <p class="eyebrow">For researchers &amp; industry</p>
+        <h2>Put your research in the museum</h2>
+        <div class="prose">
+          <p>
+            Work on microalgae — in a lab, a studio, or a company? MoMa can give it an
+            audience. Accepted work becomes an entry in our online
+            <a href="/collection/">Collection</a> and a candidate exhibit at the next
+            physical MoMa.
+          </p>
+          <p>What you get out of it:</p>
+        </div>
+        <ul class="research__benefits">
+          <li>Honest feedback from an engaged public</li>
+          <li>Public-engagement practice that funders value</li>
+          <li>Visibility alongside leading institutions</li>
+          <li>A spot in a permanent, citable online resource</li>
+        </ul>
+      </div>
+      <div class="research__form">
+        <InquiryForm
+          subject="Feature your research"
+          submitLabel="Tell us about your work"
+          fields={[
+            { name: "name", label: "Your name", required: true },
+            { name: "email", label: "Email", type: "email", required: true },
+            { name: "org", label: "Organisation" },
+            {
+              name: "work",
+              label: "What do you work on?",
+              type: "textarea",
+              required: true,
+              placeholder:
+                "The organism, the science, the images or objects you could bring…",
+            },
+            { name: "link", label: "A link to your work (if you have one)" },
+            { name: "heard", label: "How did you hear about MoMa?" },
           ]}
         />
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .research__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+  .research__copy h2 {
+    margin-top: var(--space-xs);
+  }
+  .research__copy .prose {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+  }
+  .research__benefits {
+    margin-top: var(--space-m);
+    padding-left: 1.1em;
+    color: var(--paper-dim);
+  }
+  .research__benefits li + li {
+    margin-top: var(--space-2xs);
+  }
+  @media (max-width: 60rem) {
+    .research__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

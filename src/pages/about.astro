@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { IMPACT, PAPER_URL, PAPER_CITATION } from "../data/site";
 
 import dino from "../assets/about/dinoflagellate.jpg";
 import dunkelfeld from "../assets/about/dunkelfeld.jpg";
@@ -99,6 +100,39 @@ import dunkelfeld from "../assets/about/dunkelfeld.jpg";
             rel="noopener">history is written by the winners</a
           >
         </p>
+
+        <aside class="about__impact" aria-labelledby="impact-title">
+          <h2 id="impact-title">MoMa so far</h2>
+          <ul class="about__stats">
+            {
+              IMPACT.map((stat) => (
+                <li>
+                  <span class="about__stat-value">{stat.value}</span>
+                  <span class="about__stat-label">{stat.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="about__stats-note">
+            The first Museum of Microalgae filled the Kibble Palace at Glasgow Botanic
+            Gardens on 29 November 2024.
+          </p>
+
+          <h3 class="about__press-title">Press &amp; publications</h3>
+          <ul class="about__press">
+            <li>
+              <a href={PAPER_URL} target="_blank" rel="noopener"
+                >Microalgae Museum (MiMu): a new platform for interactive algal science
+                and outreach</a
+              > — peer-reviewed, {PAPER_CITATION}.
+            </li>
+            <li>Featured in the ISAP Newsletter, December 2024.</li>
+            <li>
+              Covered by the <em>Origami Plankton</em> project at the University of
+              Strathclyde.
+            </li>
+          </ul>
+        </aside>
       </div>
     </div>
   </article>
@@ -138,5 +172,52 @@ import dunkelfeld from "../assets/about/dunkelfeld.jpg";
   .about__footnote {
     font-size: var(--step--1);
     color: var(--paper-dim);
+  }
+
+  /* Impact & press */
+  .about__impact {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--line);
+  }
+  .about__stats {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-l);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-l);
+  }
+  .about__stats li {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .about__stat-value {
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--algae);
+  }
+  .about__stat-label {
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .about__stats-note {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .about__press-title {
+    margin-top: var(--space-xl);
+    font-size: var(--step-1);
+  }
+  .about__press {
+    margin-top: var(--space-s);
+    padding-left: 1.1em;
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .about__press li + li {
+    margin-top: var(--space-xs);
   }
 </style>

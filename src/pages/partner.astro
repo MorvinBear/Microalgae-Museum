@@ -1,0 +1,392 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import {
+  HELLO_EMAIL,
+  IMPACT,
+  FEATURED_PARTNERS,
+  PAPER_URL,
+  PAPER_CITATION,
+} from "../data/site";
+
+import bites from "../assets/exhibits/11-microalgal-bites.jpeg";
+
+const why = [
+  {
+    title: "An audience that's all in",
+    body: "300+ people came to the first MoMa in a single day — families, students, scientists, and press, leaning over microscopes and genuinely curious. Not footfall: attention.",
+  },
+  {
+    title: "Real market research",
+    body: "Test products and ideas on the public directly. At the first MoMa, Algenuity served Chlorella bakes and watched people taste microalgae for the first time.",
+  },
+  {
+    title: "The company you keep",
+    body: "Your name sits alongside Cambridge, Edinburgh, SAMS, CCAP, and the Royal Botanic Garden Edinburgh — credibility by association.",
+  },
+  {
+    title: "Inspiring future talent",
+    body: "Students and young visitors meet living science up close. Sponsors help create the spark that pulls people into the field — and toward your work.",
+  },
+];
+
+const tiers = [
+  {
+    name: "Headline partner",
+    suits: "Companies who want their name on the whole event.",
+    includes: [
+      "Lead billing across the event and its materials",
+      "A dedicated space to present your work or products",
+      "Acknowledgement in our press and publications",
+      "Direct access to visitors for feedback and research",
+    ],
+  },
+  {
+    name: "Exhibit sponsor",
+    suits: "Supporting a specific exhibit, workshop, or activity.",
+    includes: [
+      "Your name on the exhibit you support",
+      "A presence at the event",
+      "Acknowledgement in event materials",
+    ],
+  },
+  {
+    name: "In-kind supporter",
+    suits: "Contributing equipment, materials, products, or expertise.",
+    includes: [
+      "Recognition as a supporting partner",
+      "A flexible, low-barrier way to get involved",
+      "A first step toward a bigger partnership",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Partner with us"
+  description="Sponsor the Museum of Microalgae. Put your brand in front of an engaged public, alongside partners like Cambridge and Edinburgh — and help microalgal science reach everyone."
+>
+  {/* ============================ Lead ============================ */}
+  <section class="section partner-lead">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow">Partner with MoMa</p>
+        <h1>Your brand, in front of the invisible world</h1>
+        <p class="partner-lead__lede">
+          The Museum of Microalgae turns a room into a portal to the microscopic world —
+          and fills it with a curious, engaged public. Sponsoring a MoMa puts your name
+          in that room, alongside some of the most respected institutions in the field.
+        </p>
+      </header>
+      <ul class="partner-impact">
+        {
+          IMPACT.map((stat) => (
+            <li>
+              <span class="partner-impact__value">{stat.value}</span>
+              <span class="partner-impact__label">{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="partner-lead__note">
+        Every figure documented in
+        <a href={PAPER_URL} target="_blank" rel="noopener">{PAPER_CITATION}</a>.
+      </p>
+    </div>
+  </section>
+
+  {/* ========================= Why sponsor ======================= */}
+  <section class="section partner-why">
+    <div class="container">
+      <header class="section__head">
+        <h2>Why companies sponsor a MoMa</h2>
+      </header>
+      <ul class="partner-why__grid">
+        {
+          why.map((item) => (
+            <li class="partner-why__item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* ====================== Algenuity proof ====================== */}
+  <section class="section partner-proof">
+    <div class="container partner-proof__grid">
+      <figure class="partner-proof__figure">
+        <Image
+          src={bites}
+          alt="Microalgal bakes laid out for tasting at the first Museum of Microalgae."
+          widths={[480, 800]}
+          sizes="(max-width: 60rem) 90vw, 26rem"
+        />
+      </figure>
+      <div class="partner-proof__copy">
+        <p class="eyebrow">A sponsor's story</p>
+        <h2>Algenuity sponsored the first MoMa</h2>
+        <p>
+          Algenuity contributed £5,000 and supplied brownies, cupcakes, and flapjacks
+          made with their Chlorella in place of egg and dairy. Visitors tasted
+          microalgae for themselves — and Algenuity got something money can't easily
+          buy: hundreds of genuine first reactions to their product, in one afternoon.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* ===================== Sponsorship tiers ===================== */}
+  <section class="section partner-tiers">
+    <div class="container">
+      <header class="section__head">
+        <h2>Ways to partner</h2>
+        <p>
+          Every MoMa is different, so partnerships are shaped to fit. These are starting
+          points — the right one depends on what you want to achieve.
+        </p>
+      </header>
+      <ul class="partner-tiers__grid">
+        {
+          tiers.map((tier) => (
+            <li class="partner-tier">
+              <h3>{tier.name}</h3>
+              <p class="partner-tier__suits">{tier.suits}</p>
+              <ul class="partner-tier__list">
+                {tier.includes.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="partner-tiers__note">
+        We don't publish a price list — every partnership is a conversation. Tell us what
+        you're after and we'll find a fit.
+      </p>
+    </div>
+  </section>
+
+  {/* ====================== Partner roster ======================= */}
+  <section class="section partner-roster">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow">In good company</p>
+        <h2>The institutions behind MoMa</h2>
+      </header>
+      <ul class="partner-roster__list">
+        {FEATURED_PARTNERS.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {/* =========================== Inquire ========================= */}
+  <section id="inquire" class="section partner-inquire">
+    <div class="container partner-inquire__grid">
+      <div class="partner-inquire__copy">
+        <h2>Let's talk</h2>
+        <p>
+          Tell us about your company and what you'd want from a partnership. We'll come
+          back with ideas — no obligation.
+        </p>
+        <p class="partner-inquire__direct">
+          Or email Eric directly at
+          <a href={`mailto:${HELLO_EMAIL}`}>{HELLO_EMAIL}</a>.
+        </p>
+      </div>
+      <div class="partner-inquire__form">
+        <InquiryForm
+          subject="Sponsoring a MoMa"
+          submitLabel="Enquire about sponsorship"
+          fields={[
+            { name: "name", label: "Your name", required: true },
+            { name: "company", label: "Company or organisation", required: true },
+            { name: "email", label: "Email address", type: "email", required: true },
+            {
+              name: "interest",
+              label: "What would you want from a partnership?",
+              type: "textarea",
+              required: true,
+              placeholder:
+                "Brand exposure, product feedback, supporting a cause, something else…",
+            },
+            { name: "budget", label: "Rough budget range (if you have one)" },
+            { name: "heard", label: "How did you hear about MoMa?" },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .partner-lead__lede {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .partner-impact {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-l);
+    text-align: center;
+  }
+  .partner-impact li {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .partner-impact__value {
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--algae);
+  }
+  .partner-impact__label {
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .partner-lead__note {
+    margin-top: var(--space-l);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+    text-align: center;
+  }
+
+  .partner-why__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+  .partner-why__item {
+    padding: var(--space-l);
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .partner-why__item h3 {
+    font-size: var(--step-0);
+    color: var(--paper);
+  }
+  .partner-why__item p {
+    margin-top: var(--space-xs);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+
+  /* Proof */
+  .partner-proof__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .partner-proof__figure {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .partner-proof__copy h2 {
+    margin-top: var(--space-xs);
+  }
+  .partner-proof__copy p {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+  }
+  @media (max-width: 52rem) {
+    .partner-proof__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  /* Tiers */
+  .partner-tiers__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+  .partner-tier {
+    padding: var(--space-xl);
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+  }
+  .partner-tier h3 {
+    color: var(--paper);
+  }
+  .partner-tier__suits {
+    margin-top: var(--space-xs);
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .partner-tier__list {
+    margin-top: var(--space-m);
+    padding-left: 1.1em;
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .partner-tier__list li + li {
+    margin-top: var(--space-2xs);
+  }
+  .partner-tiers__note {
+    margin-top: var(--space-xl);
+    color: var(--paper-dim);
+    max-width: 40rem;
+  }
+
+  /* Roster */
+  .partner-roster__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    align-items: baseline;
+  }
+  .partner-roster__list li {
+    color: var(--paper);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .partner-roster__list li + li::before {
+    content: "·";
+    color: var(--paper-dim);
+    margin-inline-end: var(--space-l);
+  }
+
+  /* Inquire */
+  .partner-inquire__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+  .partner-inquire__copy p {
+    margin-top: var(--space-m);
+    color: var(--paper-dim);
+    max-width: 30rem;
+  }
+  .partner-inquire__direct {
+    font-size: var(--step--1);
+  }
+  @media (max-width: 60rem) {
+    .partner-inquire__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>
