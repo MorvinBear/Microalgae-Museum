@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+
+import contactPhoto from "../assets/contact/contact-photo.jpg";
+---
+
+<BaseLayout
+  title="Get involved"
+  description="MoMa is made by phycologists, artists, designers, microscope nerds, and enthusiastic humans of all kinds. Join in."
+>
+  <section class="page section">
+    <div class="container page__grid">
+      <div class="page__copy">
+        <h1>Get involved</h1>
+        <div class="prose">
+          <p>
+            MoMa is made by phycologists, artists, designers, microscope nerds,
+            and enthusiastic humans of all kinds — most of whom showed up exactly
+            the way you're about to.
+          </p>
+          <p>
+            Maybe you want to help run an event. Maybe you have science, art, or
+            skills to lend. Maybe you just want to be nearby when the microscopes
+            come out. Whatever it is, we'd love to hear from you.
+          </p>
+        </div>
+        <figure class="page__figure">
+          <Image
+            src={contactPhoto}
+            alt="Visitors gathered around microscopes at the Museum of Microalgae."
+            widths={[480, 800]}
+            sizes="(max-width: 60rem) 90vw, 26rem"
+          />
+        </figure>
+      </div>
+
+      <div class="page__form">
+        <InquiryForm
+          subject="Getting involved with MoMa"
+          submitLabel="Say hello"
+          fields={[
+            { name: "name", label: "Your name", required: true },
+            { name: "email", label: "Email", type: "email", required: true },
+            {
+              name: "what",
+              label: "What would you like to do?",
+              type: "textarea",
+              required: true,
+              placeholder:
+                "Volunteer, collaborate, lend a microscope, point out a taxonomical thing we're getting wrong…",
+            },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

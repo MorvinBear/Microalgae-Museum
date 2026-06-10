@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import dino from "../assets/about/dinoflagellate.jpg";
+import dunkelfeld from "../assets/about/dunkelfeld.jpg";
+---
+
+<BaseLayout
+  title="About"
+  description="What are microalgae and why should I give a care? The story of the invisible life that made the air we breathe."
+>
+  <article class="about section">
+    <div class="container">
+      <header class="about__head">
+        <h1>What are microalgae and why should I give a care?</h1>
+      </header>
+
+      <div class="about__body">
+        <div class="prose">
+          <p>
+            <em>A long, long time ago,</em> the world was a desolate, horrifying,
+            atmosphereless, caustic, chemical-soup-pot.<a
+              class="about__fnref"
+              href="#archaea"
+              aria-label="footnote">*</a
+            > Then, 3.4 billion years ago, some wild microbial upstarts decided to
+            start eating sunlight and farting oxygen. Eating and farting enough
+            that they grew earth's breathable atmosphere — a helpful thing for,
+            like, most of the life on earth that we know and love. Including us.
+          </p>
+          <p>
+            Since then a few things happened. Plants, dinosaurs, Taylor Swift.
+            But one thing never changed; microalgae kept doing their thing.
+          </p>
+        </div>
+
+        <div class="about__chant" role="presentation">
+          <p>Giving us over half of earth's breathable air.</p>
+          <p>Feeding the oceans.</p>
+          <p>Making clouds. . . and. . . mountains.</p>
+        </div>
+
+        <figure class="about__figure">
+          <Image
+            src={dunkelfeld}
+            alt="Microalgae glowing under dark-field microscopy."
+            widths={[768, 1280]}
+            sizes="(max-width: 60rem) 100vw, 56rem"
+          />
+        </figure>
+
+        <div class="prose">
+          <p>
+            We're talking about a biological force with planetary impact which we
+            completely overlook because, well, they're microscopic.
+          </p>
+          <p>
+            You can find microalgae in your food, your clothes, the fuel in your
+            car, your cosmetics, even your toothpaste.
+          </p>
+          <p>
+            They're wildly diverse in their biology, ecology, structures, and
+            functions and they hold enormous promise in our collective shift from
+            doing a crap job of running the planet to being more conscious and
+            responsible about it.
+          </p>
+          <p>
+            And still, most people aren't even aware that microalgae exist to
+            begin with, let alone how awesome they are, but as soon as you really
+            start to see them, the inspiration, curiosity, and wonder are
+            guaran-gosh-darn-teed. Each one a tiny marvel - jewels of life!
+          </p>
+        </div>
+
+        <figure class="about__figure">
+          <Image
+            src={dino}
+            alt="A rose-pink dinoflagellate seen under a scanning electron microscope."
+            widths={[768, 1280]}
+            sizes="(max-width: 60rem) 100vw, 56rem"
+          />
+        </figure>
+
+        <div class="prose">
+          <p>
+            The Museum of Microalgae (MoMa) exists to welcome one and all into
+            this powerful, fascinating, and breathtakingly beautiful dimension
+            that's hidden all around us, and we'd love for you to be
+            <a href="/get-involved/">a part of it</a>!
+          </p>
+        </div>
+
+        <p class="about__footnote" id="archaea">
+          *Sorry Archaea,
+          <a
+            href="https://en.wikipedia.org/wiki/Great_Oxidation_Event"
+            target="_blank"
+            rel="noopener">history is written by the winners</a
+          >
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about__head {
+    max-width: 46rem;
+    margin-bottom: var(--space-2xl);
+  }
+  .about__head h1 {
+    font-size: var(--step-4);
+  }
+  .about__body {
+    max-width: 56rem;
+  }
+  .about__body > * + * {
+    margin-top: var(--space-xl);
+  }
+  .about__fnref {
+    text-decoration: none;
+  }
+  .about__chant p {
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+  .about__chant p + p {
+    margin-top: var(--space-s);
+  }
+  .about__figure {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .about__footnote {
+    font-size: var(--step--1);
+    color: var(--paper-dim);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__row">
+    <p class="site-footer__credits">
+      Images © Steve Gschmeissner, Frank Fox, Alex Thomson, and the Museum of
+      Microalgae.
+    </p>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/host/">Host a MoMa</a>
+      <a href="/get-involved/">Get involved</a>
+      <span>© {year} Museum of Microalgae</span>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-l);
+  }
+  .site-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-xl);
+    justify-content: space-between;
+    align-items: baseline;
+    color: var(--paper-dim);
+    font-size: var(--step--1);
+  }
+  .site-footer__credits {
+    max-width: 40rem;
+  }
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+  }
+  .site-footer__nav a {
+    color: var(--paper-dim);
+  }
+  .site-footer__nav a:hover {
+    color: var(--algae);
+    text-decoration: none;
+  }
+</style>

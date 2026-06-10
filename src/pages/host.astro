@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+
+import workshop from "../assets/exhibits/01-diatom-origami-workshop.jpeg";
+---
+
+<BaseLayout
+  title="Host a MoMa"
+  description="The Museum of Microalgae pops up wherever there's curiosity and a room to fill. Bring one to your venue, festival, school, or town."
+>
+  <section class="page section">
+    <div class="container page__grid">
+      <div class="page__copy">
+        <h1>Host a MoMa</h1>
+        <div class="prose">
+          <p>
+            The Museum of Microalgae isn't a building. It pops up wherever there
+            are curious people and a room to fill — the first one happened in
+            Oban, Scotland, with microscopes on loan and a lot of enthusiasm.
+          </p>
+          <p>
+            The next one could be near you. If you have a venue, a festival, a
+            school, a lab, or just an idea and a damp corner of the world that
+            could use more microalgae in it, tell us what you're imagining and
+            we'll figure it out together.
+          </p>
+        </div>
+        <figure class="page__figure">
+          <Image
+            src={workshop}
+            alt="A table of colourful diatom origami at a MoMa workshop."
+            widths={[480, 800]}
+            sizes="(max-width: 60rem) 90vw, 26rem"
+          />
+        </figure>
+      </div>
+
+      <div class="page__form">
+        <InquiryForm
+          subject="Hosting a MoMa"
+          submitLabel="Start the conversation"
+          fields={[
+            { name: "name", label: "Your name", required: true },
+            { name: "email", label: "Email", type: "email", required: true },
+            { name: "org", label: "Organisation or venue" },
+            { name: "where", label: "Where in the world?", required: true },
+            {
+              name: "idea",
+              label: "What are you imagining?",
+              type: "textarea",
+              required: true,
+              placeholder:
+                "A weekend pop-up? A festival stand? A school visit? Tell us anything.",
+            },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

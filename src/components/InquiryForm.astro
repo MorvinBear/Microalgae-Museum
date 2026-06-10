@@ -1,0 +1,162 @@
+---
+import { FORMS_ENDPOINT, HELLO_EMAIL } from "../data/site";
+
+interface Field {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "textarea";
+  required?: boolean;
+  placeholder?: string;
+}
+
+interface Props {
+  /** Subject line for the resulting email / submission. */
+  subject: string;
+  fields: Field[];
+  submitLabel?: string;
+}
+
+const { subject, fields, submitLabel = "Send" } = Astro.props;
+---
+
+<form
+  class="inquiry"
+  method="post"
+  data-endpoint={FORMS_ENDPOINT}
+  data-subject={subject}
+  data-email={HELLO_EMAIL}
+  novalidate
+>
+  {
+    fields.map((f) => (
+      <p class="inquiry__field">
+        <label for={`f-${f.name}`}>
+          {f.label}
+          {!f.required && <span class="inquiry__opt"> (optional)</span>}
+        </label>
+        {f.type === "textarea" ? (
+          <textarea
+            id={`f-${f.name}`}
+            name={f.label}
+            rows={5}
+            required={f.required}
+            placeholder={f.placeholder}
+          />
+        ) : (
+          <input
+            id={`f-${f.name}`}
+            type={f.type ?? "text"}
+            name={f.label}
+            required={f.required}
+            placeholder={f.placeholder}
+          />
+        )}
+      </p>
+    ))
+  }
+
+  {/* Honeypot — humans never see it, bots fill it in. */}
+  <p class="inquiry__nope" aria-hidden="true">
+    <label for="f-company">Company</label>
+    <input id="f-company" type="text" name="company" tabindex="-1" autocomplete="off" />
+  </p>
+
+  <button class="btn btn--primary" type="submit">{submitLabel}</button>
+  <p class="inquiry__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("form.inquiry")) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>(".inquiry__status")!;
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      if (data.get("company")) return; // honeypot tripped — drop silently
+      const entries = [...data.entries()].filter(([k]) => k !== "company");
+      const { endpoint, subject = "", email } = form.dataset;
+
+      if (!endpoint) {
+        // No Worker yet — hand off to the visitor's email app, pre-filled.
+        const body = entries.map(([k, v]) => `${k}:\n${v}`).join("\n\n");
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+          subject,
+        )}&body=${encodeURIComponent(body)}`;
+        status.textContent =
+          "This opens your email app with everything filled in — just press send.";
+        return;
+      }
+
+      try {
+        status.textContent = "Sending…";
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ subject, ...Object.fromEntries(entries) }),
+        });
+        if (!res.ok) throw new Error(`${res.status}`);
+        form.reset();
+        status.textContent = "Thanks — message sent. We'll be in touch!";
+      } catch {
+        status.textContent = `Hmm, that didn't go through. Email us at ${email}.`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .inquiry__field {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .inquiry__field + .inquiry__field {
+    margin-top: var(--space-m);
+  }
+  .inquiry__field label {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--paper);
+  }
+  .inquiry__opt {
+    font-weight: 400;
+    color: var(--paper-dim);
+  }
+  .inquiry input,
+  .inquiry textarea {
+    width: 100%;
+    padding: 0.65em 0.85em;
+    background: var(--ink-2);
+    color: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: var(--step-0);
+  }
+  .inquiry input:focus-visible,
+  .inquiry textarea:focus-visible {
+    outline: 2px solid var(--algae);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .inquiry textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  .inquiry .btn {
+    margin-top: var(--space-l);
+  }
+  .inquiry__status {
+    margin-top: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--paper-dim);
+    min-height: 1.5em;
+  }
+  .inquiry__nope {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>
